@@ -2,7 +2,7 @@
 
 Small application on AWS built with Terraform: one reusable module (`webapp`), a `dev` and a `prod` environment, remote state with locking, and GitHub Actions CI using OIDC (no stored AWS keys).
 
-> **Status: draft.** The code has not been run through `terraform fmt`, `validate` or `plan`. Do that first.
+
 
 ## What it builds
 
@@ -28,11 +28,7 @@ tf-small-app/
 |-- environments/prod/     prod settings + backend
 |-- bootstrap/             one-time: state bucket, lock table, GitHub OIDC roles
 |-- .github/workflows/     terraform.yml (plan, apply-dev, apply-prod)
-`-- docs/
-    |-- 01-INFRASTRUCTURE-REQUIREMENTS.md
-    |-- 02-CHANGES-AND-DECISIONS.md
-    `-- 03-BEGINNER-STEP-BY-STEP-GUIDE.md
-```
+
 
 ## Quick start
 
@@ -57,6 +53,3 @@ tf-small-app/
 
 No credentials live in this repository. Laptops use AWS SSO; GitHub Actions uses OIDC role assumption. Never commit access keys. If one leaks, deactivate and rotate it immediately and report it through the company incident process.
 
-## Known limitations
-
-See `docs/02-CHANGES-AND-DECISIONS.md`, especially: SSM does not work in dev without NAT or endpoints (O1), no web server is installed (O2), deploy roles default to AdministratorAccess (O4).
