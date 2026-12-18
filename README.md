@@ -32,10 +32,10 @@ tf-small-app/
 
 ## Quick start
 
-1. Read `docs/03-BEGINNER-STEP-BY-STEP-GUIDE.md`.
-2. `aws sso login --profile <PROFILE>`
-3. Run `bootstrap/` once.
-4. In `environments/dev`:
+
+1. `aws sso login --profile <PROFILE>`
+2. Run `bootstrap/` once.
+3. In `environments/dev`:
    ```
    cat > backend.hcl <<EOT
    bucket         = "<STATE_BUCKET_NAME>"
